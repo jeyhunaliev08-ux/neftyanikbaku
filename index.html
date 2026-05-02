@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="google-site-verification" content="krb__2yQKbfKVC8BCqVbpCtGrsJeeFtd6cjwKyQ8hkA" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
+  <title>Нефтяник Баку — Фан-сообщество Нефтчи ПФК</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #080808;
+      --white: #f2f2ee;
+      --gray: #141414;
+      --mid-gray: #242424;
+      --light-gray: #777;
+      --border: rgba(255,255,255,0.08);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; width: 100%; overflow-x: hidden; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'PT Serif', serif;
+      overflow-x: hidden;
+      cursor: none;
+      width: 100%;
+      max-width: 100vw;
+      box-sizing: border-box;
+    }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── LOGO IMG ── */
+    .logo-img {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      filter: brightness(0.9) contrast(1.1);
+    }
+    .hero-logo {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(180px, 22vw, 320px);
+      height: clamp(180px, 22vw, 320px);
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: 0.12;
+      filter: grayscale(100%) contrast(1.2);
+      pointer-events: none;
+      user-select: none;
+      animation: rotateSlow 60s linear infinite;
+    }
+
+    /* ── GRAIN ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.35;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 52px;
+      background: rgba(8,8,8,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 16px;
+      text-decoration: none;
+    }
+
+    .logo-badge { display: none; }
+
+    .logo-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px; letter-spacing: 4px;
+      color: var(--white);
+    }
+
+    nav { display: flex; gap: 40px; }
+    nav a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-ghost {
+      position: absolute;
+      bottom: -40px; left: -10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(160px, 28vw, 400px);
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -4px;
+      transition: transform 0.1s ease-out;
+    }
+
+    .hero-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    .hero-circle {
+      position: absolute;
+      width: clamp(300px, 50vw, 700px);
+      height: clamp(300px, 50vw, 700px);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.05);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotateSlow 40s linear infinite;
+    }
+    .hero-circle::before {
+      content: '';
+      position: absolute; inset: 30px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.04);
+    }
+
+    .hero-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 160px 52px 80px;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
+      animation: fadeLeft 1s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--light-gray);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 12vw, 160px);
+      line-height: 0.88;
+      letter-spacing: 2px;
+      animation: fadeLeft 1s 0.1s ease both;
+    }
+
+    .hero-title .line-solid { color: var(--white); display: block; }
+    .hero-title .line-stroke {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--white);
+    }
+
+    .hero-meta {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      animation: fadeLeft 1s 0.25s ease both;
+    }
+
+    .hero-slogan {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: clamp(14px, 1.6vw, 20px);
+      color: var(--white);
+      max-width: min(360px, 85vw);
+      line-height: 1.5;
+      border-left: 2px solid var(--white);
+      padding-left: 20px;
+    }
+
+    .hero-year-badge {
+      display: flex; flex-direction: column; align-items: center;
+      border: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .hero-year-badge .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; letter-spacing: 2px; line-height: 1;
+    }
+    .hero-year-badge .lbl {
+      font-family: 'Oswald', sans-serif;
+      font-size: 9px; letter-spacing: 4px;
+      color: var(--light-gray); text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .hero-bottom {
+      position: relative;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 52px;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .hero-scroll-hint {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--light-gray);
+    }
+    .scroll-arrow {
+      width: 1px; height: 32px;
+      background: linear-gradient(180deg, transparent, var(--light-gray));
+      animation: bounce 2s ease infinite;
+    }
+
+    .hero-tag-right {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--light-gray);
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--white); color: var(--black);
+      padding: 14px 0; overflow: hidden;
+      border-top: 3px solid var(--black);
+      width: 100%;
+    }
+    .ticker-track {
+      display: flex; white-space: nowrap;
+      animation: scrollTicker 20s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .t-item {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 4px; text-transform: uppercase;
+      padding: 0 36px;
+    }
+    .t-sep { opacity: 0.3; font-size: 18px; }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+      width: 100%;
+    }
+
+    .about-left {
+      background: var(--white); color: var(--black);
+      padding: 100px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-left::before {
+      content: 'НБ';
+      position: absolute;
+      bottom: -60px; right: -40px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 300px; line-height: 1;
+      color: rgba(0,0,0,0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .about-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: #888; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .about-eyebrow::before { content: ''; width: 28px; height: 1px; background: #888; }
+
+    .about-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 96px);
+      line-height: 0.9; color: var(--black);
+      margin-bottom: 40px;
+    }
+
+    .about-body {
+      font-family: 'PT Serif', serif;
+      font-size: 16px; line-height: 1.85;
+      color: #333; max-width: 440px;
+    }
+    .about-body strong { color: var(--black); }
+
+    .about-right {
+      background: var(--gray);
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 100px 60px;
+    }
+
+    .stat-block {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-block:first-child { border-top: 1px solid var(--border); }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px; line-height: 1;
+      letter-spacing: 2px; color: var(--white);
+    }
+    .stat-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--light-gray);
+      margin-top: 8px;
+    }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      background: var(--black);
+      padding: 120px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+    }
+
+    .manifesto::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent, transparent 120px,
+        rgba(255,255,255,0.015) 120px, rgba(255,255,255,0.015) 121px
+      );
+    }
+
+    .manifesto-quote {
+      position: relative;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 8vw, 110px);
+      line-height: 1;
+      letter-spacing: 4px;
+      color: var(--white);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .manifesto-quote .dim {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+    }
+
+    .manifesto-sub {
+      margin-top: 40px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; letter-spacing: 6px;
+      text-transform: uppercase; color: var(--light-gray);
+      position: relative;
+    }
+
+
+    /* ── NEWS ── */
+    .news-section {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 100px 52px;
+      max-width: 100%;
+    }
+
+    .news-section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .news-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+      color: var(--light-gray); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .news-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--light-gray); }
+
+    .news-section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 0.95; margin-bottom: 60px;
+      color: var(--white);
+    }
+
+    .news-card-main {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .news-card-photo {
+      position: relative;
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .news-card-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(30%) contrast(1.05);
+      transition: transform 0.6s ease, filter 0.4s;
+      display: block;
+    }
+
+    .news-card-main:hover .news-card-photo img {
+      transform: scale(1.03);
+      filter: grayscale(0%) contrast(1.05);
+    }
+
+    .news-card-body {
+      background: var(--gray);
+      padding: 52px 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-left: 1px solid var(--border);
+    }
+
+    .news-card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .news-card-cat {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--light-gray);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .news-card-cat::before { content: ''; width: 16px; height: 1px; background: var(--light-gray); }
+
+    .news-card-date {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--light-gray);
+    }
+
+    .news-card-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 600; line-height: 1.2;
+      color: #ffffff; margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .news-card-quote {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 17px; line-height: 1.85;
+      color: #d8d8d4;
+      border-left: 2px solid rgba(255,255,255,0.3);
+      padding-left: 20px;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .news-card-text {
+      font-family: 'PT Serif', serif;
+      font-size: 16px; line-height: 1.85;
+      color: #c8c8c4;
+    }
+
+    @media (max-width: 900px) {
+      .news-section { padding: 60px 24px; }
+      .news-card-main { grid-template-columns: 1fr; }
+      .news-card-photo { min-height: 280px; }
+      .news-card-body { padding: 32px 24px; border-left: none; border-top: 1px solid var(--border); }
+    }
+
+
+    /* ── SCHEDULE ── */
+    .schedule-section {
+      background: var(--gray);
+      border-top: 1px solid var(--border);
+      padding: 80px 52px;
+    }
+    .schedule-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .schedule-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 6px; text-transform: uppercase;
+      color: var(--light-gray); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .schedule-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--light-gray); }
+    .schedule-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.95; margin-bottom: 48px;
+      color: var(--white);
+    }
+    .schedule-list {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 100px 1fr 1fr 100px;
+      align-items: center;
+      padding: 24px 32px;
+      background: var(--black);
+      border: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .schedule-item:hover { background: var(--mid-gray); }
+    .schedule-date {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 2px;
+      color: var(--white);
+    }
+    .schedule-teams {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .schedule-team {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px; font-weight: 600;
+      letter-spacing: 1px; color: var(--white);
+    }
+    .schedule-team.neftchi {
+      color: var(--white);
+    }
+    .schedule-vs {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--light-gray); text-transform: uppercase;
+      text-align: center;
+    }
+    .schedule-time {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 2px;
+      color: var(--light-gray);
+      text-align: right;
+    }
+    @media (max-width: 900px) {
+      .schedule-section { padding: 60px 20px; }
+      .schedule-item { grid-template-columns: 70px 1fr 60px; padding: 18px 16px; }
+      .schedule-vs { display: none; }
+      .schedule-date { font-size: 20px; }
+      .schedule-time { font-size: 20px; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 60px 52px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 48px; align-items: end;
+    }
+
+    .foot-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px; letter-spacing: 3px;
+      line-height: 0.9;
+    }
+
+    .foot-slogan {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 14px; color: var(--light-gray);
+      margin-top: 12px;
+      max-width: 260px;
+      line-height: 1.6;
+    }
+
+    .foot-links {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .foot-links a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--light-gray);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .foot-links a:hover { color: var(--white); }
+
+    .foot-copy {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--light-gray);
+      text-align: right; line-height: 2;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollTicker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes rotateSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes bounce {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      /* Header */
+      header { padding: 14px 18px; }
+      .logo-name { font-size: 15px; letter-spacing: 2px; }
+      .logo-img { width: 34px; height: 34px; }
+      nav { gap: 16px; }
+      nav a { font-size: 10px; letter-spacing: 2px; }
+
+      /* Hero */
+      .hero-content { padding: 110px 18px 50px; }
+      .hero-bottom { padding: 14px 18px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      .hero-tag-right { font-size: 9px; letter-spacing: 2px; }
+      .hero-meta { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .hero-ghost { font-size: clamp(100px, 40vw, 200px); }
+
+      /* Ticker */
+      .t-item { font-size: 11px; letter-spacing: 2px; padding: 0 20px; }
+
+      /* News */
+      .news-section { padding: 50px 18px 60px; }
+      .news-section-inner { max-width: 100%; }
+      .news-eyebrow { font-size: 9px; }
+      .news-section-title { font-size: clamp(36px, 10vw, 60px); margin-bottom: 32px; }
+      .news-card-main { grid-template-columns: 1fr; }
+      .news-card-photo { min-height: 240px; }
+      .news-card-body { padding: 28px 20px; border-left: none; border-top: 1px solid var(--border); }
+      .news-card-title { font-size: clamp(18px, 5vw, 26px); }
+      .news-card-text { font-size: 14px; }
+      .news-card-quote { font-size: 15px; }
+
+      /* Schedule */
+      .schedule-section { padding: 50px 18px; }
+      .schedule-title { font-size: clamp(36px, 10vw, 60px); margin-bottom: 32px; }
+      .schedule-item { grid-template-columns: 64px 1fr 64px; padding: 16px 14px; }
+      .schedule-vs { display: none; }
+      .schedule-date { font-size: 20px; }
+      .schedule-time { font-size: 20px; }
+      .schedule-team { font-size: 14px; }
+
+      /* About */
+      .about { grid-template-columns: 1fr; }
+      .about-left { padding: 50px 18px; }
+      .about-right { padding: 40px 18px; }
+      .about-heading { font-size: clamp(40px, 12vw, 72px); }
+      .about-body { font-size: 15px; }
+      .stat-num { font-size: 60px; }
+
+      /* Footer */
+      footer { grid-template-columns: 1fr; padding: 40px 18px 32px; gap: 28px; }
+      .foot-logo { font-size: 38px; }
+      .foot-copy { text-align: left; }
+
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+
+    @media (max-width: 400px) {
+      nav a { font-size: 9px; letter-spacing: 1px; }
+      nav { gap: 10px; }
+      .logo-name { font-size: 13px; }
+      .schedule-item { grid-template-columns: 56px 1fr 56px; }
+      .schedule-date, .schedule-time { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <img src="img1.jpeg" class="logo-img" alt="Нефтяник Баку"/>
+    <span class="logo-name">Нефтяник Баку</span>
+  </a>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#schedule">Матчи</a>
+    <a href="news.html">Новости</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-circle"></div>
+  <img src="img2.jpeg" class="hero-logo" alt="Нефтяник Баку лого"/>
+  <div class="hero-ghost" id="heroGhost">НЕФТЯНИК</div>
+
+  <div class="hero-content">
+    <p class="hero-tag">Нефтчи Баку</p>
+    <h1 class="hero-title">
+      <span class="line-solid">Нефтяник</span>
+      <span class="line-stroke">Баку</span>
+    </h1>
+    <div class="hero-meta">
+      <p class="hero-slogan">«Только Нефтчи —<br>только победа»</p>
+      <div class="hero-year-badge">
+        <span class="num">2023</span>
+        <span class="lbl">С нами с</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-scroll-hint">
+      <div class="scroll-arrow"></div>
+      Листай вниз
+    </div>
+    <span class="hero-tag-right">Первое русскоязычное фан-сообщество</span>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item">Нефтяник Баку</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Только Нефтчи — только победа</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Нефтчи ПФК</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">С 2023 года</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Первое русскоязычное фан-сообщество</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Нефтяник Баку</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Только Нефтчи — только победа</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Нефтчи ПФК</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">С 2023 года</span>
+    <span class="t-item t-sep">✦</span>
+    <span class="t-item">Первое русскоязычное фан-сообщество</span>
+    <span class="t-item t-sep">✦</span>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<section class="schedule-section" id="schedule">
+  <div class="schedule-inner">
+    <p class="schedule-eyebrow">Календарь</p>
+    <h2 class="schedule-title">Ближайшие<br>матчи</h2>
+    <div class="schedule-list">
+
+      <div class="schedule-item">
+        <div class="schedule-date">05.05</div>
+        <div class="schedule-teams">
+          <span class="schedule-team">Карван</span>
+          <span class="schedule-team neftchi">Нефтчи</span>
+        </div>
+        <div class="schedule-vs">vs</div>
+        <div class="schedule-time">15:00</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-date">10.05</div>
+        <div class="schedule-teams">
+          <span class="schedule-team neftchi">Нефтчи</span>
+          <span class="schedule-team">Шамахы</span>
+        </div>
+        <div class="schedule-vs">vs</div>
+        <div class="schedule-time">18:30</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-date">16.05</div>
+        <div class="schedule-teams">
+          <span class="schedule-team">Сабах Баку</span>
+          <span class="schedule-team neftchi">Нефтчи</span>
+        </div>
+        <div class="schedule-vs">vs</div>
+        <div class="schedule-time">16:00</div>
+      </div>
+
+      <div class="schedule-item">
+        <div class="schedule-date">23.05</div>
+        <div class="schedule-teams">
+          <span class="schedule-team">Кяпаз</span>
+          <span class="schedule-team neftchi">Нефтчи</span>
+        </div>
+        <div class="schedule-vs">vs</div>
+        <div class="schedule-time">16:00</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWS PREVIEW -->
+<section class="news-section" id="news" style="background: var(--black); border-top: 1px solid var(--border); padding: 80px 52px;">
+  <div class="news-section-inner">
+    <p class="news-eyebrow">Последняя новость</p>
+    <h2 class="news-section-title">Новости</h2>
+    <div class="news-card-main">
+      <div class="news-card-photo">
+        <img src="img4.png" alt="Эмиль Сафаров"/>
+      </div>
+      <div class="news-card-body">
+        <div>
+          <div class="news-card-meta">
+            <span class="news-card-cat">Матч</span>
+            <span class="news-card-date">30 апреля 2026</span>
+          </div>
+          <h3 class="news-card-title">Эмиль Сафаров провёл яркий матч против «Карабаха»</h3>
+          <p class="news-card-text">
+            30 апреля на стадионе Palms Sports Arena состоялся перенесённый матч 21-го тура
+            Премьер-лиги «Мисли», в котором «Нефтчи» встретился с «Карабахом».<br><br>
+            Одним из главных героев встречи стал Эмиль Сафаров, который провёл уверенный
+            и качественный матч, продемонстрировав высокий уровень самоотдачи, игрового
+            мышления и зрелости на поле.<br><br>
+            Его выступление стало важной частью командного успеха и ещё раз подтвердило
+            большой потенциал футболиста.
+          </p>
+        </div>
+        <blockquote class="news-card-quote">
+          Мы надеемся, что с каждым следующим матчем Эмиль будет только прибавлять,
+          продолжит прогрессировать и в будущем станет одним из лидеров «Нефтчи».
+        </blockquote>
+      </div>
+    </div>
+    <div style="margin-top: 32px; text-align: right;">
+      <a href="news.html" style="font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--light-gray); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; transition: color 0.3s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='#777'">
+        Все новости
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M10 1L14 5L10 9" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about" id="about">
+  <div class="about-left">
+    <p class="about-eyebrow">О сообществе</p>
+    <h2 class="about-heading">Кто мы такие</h2>
+    <p class="about-body">
+      <strong>«Нефтяник Баку»</strong> — первое русскоязычное фан-сообщество флагмана
+      азербайджанского футбола — <strong>Нефтчи ПФК</strong>. Мы создали это пространство
+      в 2023 году для всех, кто болеет за бакинский клуб и хочет следить за его жизнью
+      на русском языке.<br><br>
+      Здесь собираются настоящие фанаты «Нефтчи» — те, для кого футбол это не просто игра,
+      а страсть, традиция и гордость.
+    </p>
+  </div>
+
+  <div class="about-right">
+    <div class="stat-block">
+      <div class="stat-num">2023</div>
+      <div class="stat-label">Год основания сообщества</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">#1</div>
+      <div class="stat-label">Первое русскоязычное фан-сообщество</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">РУ</div>
+      <div class="stat-label">Язык сообщества</div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-logo">Нефтяник<br>Баку</div>
+    <p class="foot-slogan">«Только Нефтчи — только победа»</p>
+  </div>
+  <div class="foot-links">
+    <a href="#about">О нас</a>
+    <a href="#schedule">Матчи</a>
+    <a href="news.html">Новости</a>
+  </div>
+  <div class="foot-copy">
+    <p>© 2026 Нефтяник Баку</p>
+    <p>Фан-сообщество Нефтчи ПФК</p>
+    <p>Основано в 2023</p>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  const ghost  = document.getElementById('heroGhost');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+    // parallax ghost
+    const xFrac = e.clientX / window.innerWidth - 0.5;
+    ghost.style.transform = `translateX(${xFrac * -40}px)`;
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+</script>
+
+</body>
+</html>
